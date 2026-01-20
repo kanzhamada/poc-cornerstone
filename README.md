@@ -1,5 +1,14 @@
 # POC DICOM Viewer
 
+### How to run this project
+```
+npm install
+node build.js
+npm start
+```
+
+---
+
 ## 1. Project Overview
 
 ### Purpose
