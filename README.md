@@ -37,34 +37,6 @@ The primary goal is to validate the technical feasibility of:
 
 The system follows a typical Client-Server architecture with a specific Proxy layer to handle cross-origin constraints.
 
-```mermaid
-graph TD
-    User[User Browser]
-    Server[Node.js Server (Port 3007)]
-    ExtAPI[External API (Port 8000)]
-    Azure[Azure Blob Storage]
-
-    %% Interactions
-    User -- 1. Request App --> Server
-    User -- 2. Load Series (Proxied) --> Server
-    Server -- 3. Fetch Metadata --> ExtAPI
-    ExtAPI -- 4. JSON with SAS URLs --> Server
-    Server -- 5. Response --> User
-    
-    User -- 6. Fetch Image (Proxied) --> Server
-    Server -- 7. Stream DICOM --> Azure
-    Azure -- 8. DICOM Stream --> Server
-    Server -- 9. DICOM Buffer --> User
-    
-    subgraph Frontend Logic
-        Cornerstone[Cornerstone.js]
-        WADO[WADO Image Loader]
-        WebWorker[Web Workers]
-    end
-
-    User --- Cornerstone
-```
-
 ### Key Components
 1.  **Frontend (Vanilla JS + Cornerstone)**:
     -   **Cornerstone Core/Tools**: Handles the rendering pipeline, interactions, and tool state.
