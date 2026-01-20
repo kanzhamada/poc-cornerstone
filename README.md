@@ -187,7 +187,7 @@ For this POC, Cornerstone was chosen to demonstrate the **underlying mechanics**
 ## 9. Performance Analysis
 
 ### Metrics
--   **Time to First Image (TTFI)**: Typically **200ms - 500ms** (Network dependent).
+-   **Time to First Image (TTFI)**: Typically **5s - 6s** (Network dependent).
 -   **Decoding Time**: < 50ms per frame (Web Worker accelerated).
 
 ### Observations
